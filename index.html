@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hair Mirai 予約システム</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>💇 Hair Mirai 予約システム</h1>
+
+<!-- Үсчин удирдах (Нэмэх/Устгах) шинэ хэсэг -->
+<div class="staff-manage-container" style="margin-bottom: 20px; padding: 15px; background: #f1f3f5; border-radius: 5px; border: 1px solid #dee2e6;">
+  <div style="margin-bottom: 10px;">
+    <label style="font-weight: bold; margin-right: 10px;">担当スタイリスト (Үсчин сонгох):</label>
+    <select id="currentStaff" onchange="changeStaff()" style="padding: 5px 10px; font-size: 16px; margin-right: 10px;">
+      <!-- Энд үсчид JavaScript-оор автоматаар нэмэгдэнэ -->
+    </select>
+    <button onclick="deleteCurrentStaff()" style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px;">このスタイリストを削除 (Энэ үсчнийг хасах)</button>
+  </div>
+  
+  <div>
+    <input type="text" id="newStaffName" placeholder="新スタイリスト名 (Шинэ үсчний нэр)" style="padding: 5px; width: 200px; margin-right: 10px;">
+    <button onclick="addNewStaff()" style="background-color: #007bff; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px;">スタイリストを追加 (Үсчин нэмэх)</button>
+  </div>
+</div>
+
+<div class="top">
+<input type="text" id="name" placeholder="お客様名">
+
+<select id="service">
+<option value="カット">カット (Cut)</option>
+<option value="カラー">カラー (Color)</option>
+<option value="パーマ">パーマ (Perm)</option>
+<option value="トリートメント">トリートメント (Treatment)</option>
+<option value="前髪カット">前髪カット (Bangs Cut)</option>
+</select>
+
+<input type="time" id="time">
+
+<button onclick="addReservationFromTop()">予約を追加</button>
+</div>
+
+<!-- Одоо харагдаж буй үсчний нэр -->
+<h2 id="displayName" style="margin-top: 20px; color: #333;"></h2>
+
+<table>
+<thead>
+<tr>
+<th>時間</th>
+<th>お客様名</th>
+<th>メニュー</th>
+<th>状態</th>
+<th>操作</th>
+</tr>
+</thead>
+
+<tbody id="tableBody">
+<!-- JavaScript-оор өгөгдөл энд ачаалагдана -->
+</tbody>
+</table>
+
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
